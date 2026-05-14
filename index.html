@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Classroom Allocation System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <!-- ══ HEADER ══════════════════════════════════════════ -->
+      <header class="app-header">
+        <div class="header-brand">
+          <div class="brand-icon">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <path d="M8 21h8M12 17v4" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">ClassRoom Allocator</span>
+            <span class="brand-sub">Scheduling &amp; Optimization System</span>
+          </div>
+        </div>
+
+        <div class="progress-container">
+          <div class="progress-track">
+            <div id="progress-bar"></div>
+          </div>
+          <span id="progress-label">0%</span>
+        </div>
+      </header>
+
+      <!-- ══ MAIN ════════════════════════════════════════════ -->
+      <main class="app-main">
+        <div class="content-frame">
+          <!-- ── STEP 1: How many courses? ───────────────── -->
+          <section id="step-course-count" class="step">
+            <div class="step-card">
+              <span class="step-label">Step 01 / 04</span>
+              <h1 class="step-title">Course Setup</h1>
+              <p class="step-subtitle">
+                Begin by entering the total number of courses to schedule.
+              </p>
+
+              <div class="input-group">
+                <label for="input-course-count">Number of courses</label>
+                <input
+                  type="number"
+                  id="input-course-count"
+                  class="text-input"
+                  min="1"
+                  max="1000"
+                  placeholder="e.g. 5"
+                />
+                <span class="error-msg"></span>
+              </div>
+
+              <div class="btn-actions">
+                <button id="btn-course-count" class="btn-primary">
+                  Continue
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── STEP 2: Course info ──────────────────────── -->
+          <section id="step-course-info" class="step">
+            <div class="step-card">
+              <span class="step-label">Step 02 / 04</span>
+              <h1 class="step-title">Course Details</h1>
+              <p id="course-info-heading" class="step-subtitle">
+                Enter information for this course.
+              </p>
+
+              <div class="input-group">
+                <label for="input-course-name">Course name</label>
+                <input
+                  type="text"
+                  id="input-course-name"
+                  class="text-input"
+                  placeholder="e.g. Computer Science 101"
+                />
+                <span class="error-msg"></span>
+              </div>
+
+              <div class="input-group">
+                <label>Does this course have a lab session?</label>
+              </div>
+              <div class="radio-group">
+                <label class="radio-btn">
+                  <input type="radio" id="lab-yes" name="has-lab" value="1" />
+                  <span class="radio-btn-label">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                    >
+                      <path
+                        d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v11m0 0H5a2 2 0 0 1-2-2v-3m6 5h10a2 2 0 0 0 2-2v-3m0 0H9"
+                      />
+                    </svg>
+                    Yes — Lab (180 min)
+                  </span>
+                </label>
+                <label class="radio-btn">
+                  <input
+                    type="radio"
+                    id="lab-no"
+                    name="has-lab"
+                    value="0"
+                    checked
+                  />
+                  <span class="radio-btn-label">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <path d="M3 9h18M9 21V9" />
+                    </svg>
+                    No — Theory (90 min)
+                  </span>
+                </label>
+              </div>
+
+              <div class="btn-actions">
+                <button id="btn-course-info" class="btn-primary">
+                  Next Course
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── STEP 3: Section info ─────────────────────── -->
+          <section id="step-section-info" class="step">
+            <div class="step-card">
+              <span class="step-label">Step 03 / 04</span>
+              <h1 class="step-title">Section Details</h1>
+              <p class="step-subtitle">
+                Enter the number of sections and student count for each course.
+              </p>
+
+              <div id="section-forms-container"></div>
+
+              <hr class="divider" />
+
+              <div class="btn-actions">
+                <button id="btn-section-info" class="btn-primary">
+                  Calculate Allocation
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── STEP 4: Room config ──────────────────────── -->
+          <section id="step-room-config" class="step">
+            <div class="step-card">
+              <span class="step-label">Step 04 / 04</span>
+              <h1 class="step-title">Room Configuration</h1>
+              <p class="step-subtitle">
+                Set the standard room capacity and available working hours per
+                day.
+              </p>
+
+              <div class="config-grid">
+                <div class="input-group">
+                  <label for="input-capacity">Room capacity (seats)</label>
+                  <input
+                    type="number"
+                    id="input-capacity"
+                    class="text-input"
+                    min="1"
+                    value="60"
+                    placeholder="60"
+                  />
+                  <span class="error-msg"></span>
+                </div>
+
+                <div class="input-group">
+                  <label for="input-hours">Working hours per day</label>
+                  <input
+                    type="number"
+                    id="input-hours"
+                    class="text-input"
+                    min="1"
+                    value="8"
+                    placeholder="8"
+                  />
+                  <span class="error-msg"></span>
+                </div>
+              </div>
+
+              <div class="btn-actions">
+                <button id="btn-room-config" class="btn-primary">
+                  View Results
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── STEP 5: Results ──────────────────────────── -->
+          <section id="step-results" class="step">
+            <!-- Summary stats -->
+            <div class="results-summary">
+              <div class="stat-card">
+                <span class="stat-value" id="stat-rooms">—</span>
+                <span class="stat-label">Rooms Required</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value" id="stat-sections">—</span>
+                <span class="stat-label">Total Sections</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value" id="stat-unassignable">—</span>
+                <span class="stat-label">Unassignable</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value" id="stat-capacity">—</span>
+                <span class="stat-label">Room Capacity</span>
+              </div>
+            </div>
+
+            <!-- Rooms list -->
+            <div class="step-card">
+              <h2 class="results-section-title">Room Assignments</h2>
+              <div id="rooms-list"></div>
+
+              <!-- Unassignable sections -->
+              <div id="unassignable-section">
+                <h2 class="results-section-title" style="color: var(--danger)">
+                  Unassignable Sections
+                </h2>
+                <ul class="unassignable-list" id="unassignable-list"></ul>
+              </div>
+
+              <hr class="divider" />
+
+              <!-- Recommendations -->
+              <h2 class="results-section-title">Recommendations</h2>
+              <div id="recommendations-list"></div>
+
+              <hr class="divider" />
+
+              <div class="btn-actions">
+                <button id="btn-restart" class="btn-primary">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path
+                      d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
+                    />
+                    <path d="M3 3v5h5" />
+                  </svg>
+                  Start Over
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <!-- .content-frame -->
+      </main>
+
+      <!-- ══ FOOTER ═══════════════════════════════════════════ -->
+      <footer class="app-footer">
+        Classroom Allocation System &nbsp;·&nbsp; Istiak Hasan Masfi
+        &nbsp;·&nbsp; HTML, CSS, JS
+      </footer>
+    </div>
+    <!-- .app-wrapper -->
+
+    <script src="app.js"></script>
+  </body>
+</html>
