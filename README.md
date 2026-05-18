@@ -105,9 +105,13 @@ language: **HTML + CSS + JavaScript**
 
 ---
 
+## 🚀 Live Demo
+
+🔗 [View Live App](#) ← *https://classroom-allocation-system.vercel.app/*
+
 ## 👤 Author
 
-**Your Name**
+**Istiak Hasan Masfi**
 
 - GitHub: https://github.com/Istiak-Hasan-Masfi
 
